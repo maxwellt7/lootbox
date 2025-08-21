@@ -120,16 +120,6 @@ export function useShopifyCart() {
   const removeFromCart = async (lineId: string) => {
     if (!cartId) return;
 
-    // Get current items to check if trying to remove the main product
-    const currentItems = getCartItems();
-    const itemToRemove = currentItems.find((item: any) => item.id === lineId);
-
-    // Prevent removing the main lootbox product
-    if (itemToRemove && itemToRemove.handle === "lootbox-premium-formula") {
-      console.warn("Cannot remove the main Lootbox product");
-      return;
-    }
-
     setLoading(true);
     setError(null);
 

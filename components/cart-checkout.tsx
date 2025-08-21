@@ -298,8 +298,7 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
                                   )}
                                 {isMainProduct && (
                                   <p className="text-xs text-gray-300 mt-2">
-                                    <strong>Core product</strong> — essential
-                                    for your protocol
+                                    {product?.description}
                                   </p>
                                 )}
                               </div>
@@ -321,6 +320,8 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
                                           item.id,
                                           item.quantity - 1
                                         );
+                                      } else {
+                                        removeFromCart(item.id);
                                       }
                                     }}
                                     className="w-8 h-8 p-0 border-gray-600"
@@ -346,19 +347,17 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
                                     <Plus className="w-4 h-4" />
                                   </Button>
                                 </div>
-                                {!isMainProduct && (
-                                  <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    className="text-gray-400 hover:text-red-500 text-xs"
-                                    disabled={cartLoading || isMainProduct}
-                                    onClick={() => {
-                                      removeFromCart(item.id);
-                                    }}
-                                  >
-                                    Remove
-                                  </Button>
-                                )}
+                                <Button
+                                  variant={"ghost"}
+                                  size="sm"
+                                  className="text-gray-400 hover:text-red-500 text-xs"
+                                  disabled={cartLoading}
+                                  onClick={() => {
+                                    removeFromCart(item.id);
+                                  }}
+                                >
+                                  Remove
+                                </Button>
                               </div>
                             </div>
                           </CardContent>
@@ -367,6 +366,59 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
                     })}
                   </div>
                 )}
+
+                {/* Missing Main Product Highlight */}
+                {cart &&
+                  !cartItems.some(
+                    (item: any) => item.handle === "lootbox-premium-formula"
+                  ) && (
+                    <Card className="bg-[#1B1B1B] border border-red-500/50 mb-6">
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-4">
+                          <img
+                            src="/lootbox-supplement.png"
+                            alt="LOOTBOX Premium Formula"
+                            className="w-20 h-20 object-contain"
+                          />
+                          <div className="flex-1">
+                            <h3 className="text-lg font-bold text-red-500">
+                              {product?.title}
+                            </h3>
+                            <p className="text-sm text-gray-300 mb-2">
+                              {product?.description}
+                            </p>
+                            <Button
+                              onClick={() => {
+                                // Find the product in products array
+                                const mainProduct = products?.find(
+                                  (p: any) =>
+                                    p.handle === "lootbox-premium-formula"
+                                );
+                                if (mainProduct) {
+                                  addToCart(
+                                    mainProduct.variants.edges[0].node.id,
+                                    1
+                                  );
+                                }
+                              }}
+                              className="mt-2 bg-red-500 hover:bg-red-600 text-white text-sm"
+                              disabled={cartLoading}
+                            >
+                              Add Core Product
+                            </Button>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-xl font-bold text-red-500 mb-2">
+                              $
+                              {Number(
+                                product?.priceRange?.minVariantPrice?.amount
+                              ).toFixed(2)}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
 
                 {/* Smart Upsells */}
                 <div className="bg-[#1B1B1B] p-6 rounded-lg border border-gray-700">
@@ -614,7 +666,7 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
 
                     <Button
                       variant="ghost"
-                      className="w-full mt-2 text-gray-400 hover:text-white"
+                      className="w-full mt-2 text-gray-400"
                       onClick={onClose}
                     >
                       Continue Shopping
