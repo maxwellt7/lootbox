@@ -93,11 +93,6 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
     ? parseFloat(Number(product.priceRange.minVariantPrice.amount).toFixed(2))
     : 39;
   const subscriptionPrice = Number((basePrice * 0.85).toFixed(2)); // 15% discount
-  const currentPrice = isSubscription ? subscriptionPrice : basePrice;
-
-  // Get the product image URL
-  const productImage =
-    product?.images?.edges?.[0]?.node?.url || "/lootbox-supplement.png";
 
   // Get currency code from product if available, otherwise use cart currency
   const displayCurrency =
@@ -151,6 +146,13 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
         </CardContent>
       </Card>
     );
+  };
+
+  const goToCheckoutUrl = () => {
+    const checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl) {
+      window.open(checkoutUrl, "_blank");
+    }
   };
 
   if (!isOpen) return null;
@@ -596,7 +598,7 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
                     </div>
 
                     <Button
-                      onClick={() => setStep("shipping")}
+                      onClick={() => goToCheckoutUrl()}
                       className="w-full bg-red-500 hover:bg-red-600 text-white p-2 text-base font-semibold shadow-lg shadow-red-500/25 py-5 px-10"
                       disabled={
                         loading || cartLoading || cartItems.length === 0
