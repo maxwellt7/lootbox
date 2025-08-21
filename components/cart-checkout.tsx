@@ -50,7 +50,6 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
     applyDiscountCode,
     getCartTotals,
     getCartItems,
-    getCartCount,
     getCheckoutUrl,
   } = useShopifyCart();
 
@@ -238,7 +237,7 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
                 </div>
 
                 {/* Cart Items */}
-                {loading || cartLoading ? (
+                {loading ? (
                   <Card className="bg-[#2C2C2C] border-gray-600">
                     <CardContent className="p-6 flex items-center justify-center h-32">
                       <div className="animate-pulse text-gray-400">
@@ -591,12 +590,14 @@ export default function CartCheckout({ isOpen, onClose }: CartCheckoutProps) {
                         <div className="flex justify-between text-xl font-bold">
                           <span className="text-white">Total</span>
                           <span className="text-red-500">
-                            ${Number(total).toFixed(2)}
+                            ${Number(subtotal).toFixed(2)}
                           </span>
                         </div>
                       </div>
+                      <p className="text-xs text-gray-400 text-center">
+                        Taxes and Shipping Calculated At Checkout
+                      </p>
                     </div>
-
                     <Button
                       onClick={() => goToCheckoutUrl()}
                       className="w-full bg-red-500 hover:bg-red-600 text-white p-2 text-base font-semibold shadow-lg shadow-red-500/25 py-5 px-10"
