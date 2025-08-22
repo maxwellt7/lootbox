@@ -13,7 +13,6 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { useState } from "react";
-import Navigation from "@/components/navigation";
 import CartCheckout from "@/components/cart-checkout";
 
 export default function ProductPage() {
@@ -30,8 +29,6 @@ export default function ProductPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A0A0A] to-[#1B1B1B] text-white overflow-x-hidden">
-      <Navigation />
-
       {/* Hero Block - Product Overview */}
       <section className="relative min-h-screen flex items-center justify-center px-4 py-20 pt-32">
         {/* Background Pattern */}

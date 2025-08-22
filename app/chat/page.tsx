@@ -1,16 +1,13 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { MessageCircle, Zap, Target, Droplets, Star } from "lucide-react"
-import Navigation from "@/components/navigation"
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { MessageCircle, Zap, Target, Droplets, Star } from "lucide-react";
 
 export default function ChatPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0B1220] to-[#0A0A0A] text-white overflow-x-hidden">
-      <Navigation />
-
       {/* Hero Block: Meet NOVA */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 pt-32">
         {/* Background Pattern */}
@@ -38,13 +35,16 @@ export default function ChatPage() {
             </h1>
 
             <h2 className="text-2xl md:text-3xl text-gray-300 mb-8 leading-relaxed">
-              Your always-on strategist for energy, focus, and gaming optimization.
+              Your always-on strategist for energy, focus, and gaming
+              optimization.
             </h2>
 
             <p className="text-lg text-gray-400 mb-12 leading-relaxed">
-              NOVA is more than an AI. She's your in-game ally and real-world optimizer. Ask her about timing your
-              protocol, maximizing hydration, or leveling up your focus routine. She translates science into
-              gamer-friendly steps—so you get back to winning faster.
+              NOVA is more than an AI. She's your in-game ally and real-world
+              optimizer. Ask her about timing your protocol, maximizing
+              hydration, or leveling up your focus routine. She translates
+              science into gamer-friendly steps—so you get back to winning
+              faster.
             </p>
 
             <Button
@@ -57,7 +57,11 @@ export default function ChatPage() {
 
           <div className="text-center">
             <div className="bg-gradient-to-br from-[#00A3FF]/20 to-transparent p-8 rounded-2xl border border-[#00A3FF]/30">
-              <img src="/futuristic-ai-assistant.png" alt="NOVA AI Assistant" className="mx-auto rounded-lg" />
+              <img
+                src="/futuristic-ai-assistant.png"
+                alt="NOVA AI Assistant"
+                className="mx-auto rounded-lg"
+              />
             </div>
           </div>
         </div>
@@ -67,16 +71,21 @@ export default function ChatPage() {
       <section className="bg-[#2C2C2C] py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-6xl font-bold mb-6">How NOVA Helps You Win.</h2>
+            <h2 className="text-4xl md:text-6xl font-bold mb-6">
+              How NOVA Helps You Win.
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="bg-[#1B1B1B] border-[#00A3FF]/30 hover:border-[#00A3FF] transition-all duration-300 group hover:shadow-lg hover:shadow-[#00A3FF]/20">
               <CardContent className="p-8 text-center">
                 <Zap className="w-16 h-16 text-[#00A3FF] mx-auto mb-6 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">Timing Protocols</h3>
+                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">
+                  Timing Protocols
+                </h3>
                 <p className="text-gray-300 leading-relaxed">
-                  NOVA tells you exactly when to take your packet before a raid or scrim.
+                  NOVA tells you exactly when to take your packet before a raid
+                  or scrim.
                 </p>
               </CardContent>
             </Card>
@@ -84,9 +93,12 @@ export default function ChatPage() {
             <Card className="bg-[#1B1B1B] border-[#00A3FF]/30 hover:border-[#00A3FF] transition-all duration-300 group hover:shadow-lg hover:shadow-[#00A3FF]/20">
               <CardContent className="p-8 text-center">
                 <Target className="w-16 h-16 text-[#00A3FF] mx-auto mb-6 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">Mix Mastery</h3>
+                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">
+                  Mix Mastery
+                </h3>
                 <p className="text-gray-300 leading-relaxed">
-                  Get flavor tweaks, hydration ratios, and tips for smoother absorption.
+                  Get flavor tweaks, hydration ratios, and tips for smoother
+                  absorption.
                 </p>
               </CardContent>
             </Card>
@@ -94,7 +106,9 @@ export default function ChatPage() {
             <Card className="bg-[#1B1B1B] border-[#00A3FF]/30 hover:border-[#00A3FF] transition-all duration-300 group hover:shadow-lg hover:shadow-[#00A3FF]/20">
               <CardContent className="p-8 text-center">
                 <Droplets className="w-16 h-16 text-[#00A3FF] mx-auto mb-6 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">Performance Hacks</h3>
+                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">
+                  Performance Hacks
+                </h3>
                 <p className="text-gray-300 leading-relaxed">
                   Unlock routines that sharpen focus and extend endurance.
                 </p>
@@ -113,7 +127,9 @@ export default function ChatPage() {
 
         <div className="max-w-4xl mx-auto relative z-10">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-6xl font-bold mb-6">See NOVA in Action</h2>
+            <h2 className="text-4xl md:text-6xl font-bold mb-6">
+              See NOVA in Action
+            </h2>
           </div>
 
           <Card className="bg-[#1B1B1B] border-[#00A3FF]/30 mb-8">
@@ -121,28 +137,34 @@ export default function ChatPage() {
               <div className="space-y-6">
                 <div className="flex justify-start">
                   <div className="bg-gray-700 rounded-lg px-4 py-3 max-w-md">
-                    <p className="text-gray-300">How soon before queue should I take LOOTBOX?</p>
+                    <p className="text-gray-300">
+                      How soon before queue should I take LOOTBOX?
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex justify-end">
                   <div className="bg-[#00A3FF] rounded-lg px-4 py-3 max-w-md">
                     <p className="text-black font-medium">
-                      10–20 minutes before your match. Mix with 16oz cold water for steady energy and hydration boost.
+                      10–20 minutes before your match. Mix with 16oz cold water
+                      for steady energy and hydration boost.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex justify-start">
                   <div className="bg-gray-700 rounded-lg px-4 py-3 max-w-md">
-                    <p className="text-gray-300">What if I'm streaming late into the night?</p>
+                    <p className="text-gray-300">
+                      What if I'm streaming late into the night?
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex justify-end">
                   <div className="bg-[#00A3FF] rounded-lg px-4 py-3 max-w-md">
                     <p className="text-black font-medium">
-                      Go half-packet to keep clarity without disrupting your sleep cycle.
+                      Go half-packet to keep clarity without disrupting your
+                      sleep cycle.
                     </p>
                   </div>
                 </div>
@@ -174,19 +196,26 @@ export default function ChatPage() {
               </Badge>
 
               <h2 className="text-4xl md:text-6xl font-bold mb-6">
-                NOVA isn't just software. <span className="text-[#00A3FF]">She's lore.</span>
+                NOVA isn't just software.{" "}
+                <span className="text-[#00A3FF]">She's lore.</span>
               </h2>
 
               <p className="text-lg text-gray-300 leading-relaxed">
-                In the LootVerse, NOVA is your strategist, your signal, your edge. She embodies the protocol
-                itself—guiding you through missions, loot drops, and optimization cues. As LOOTBOX evolves, so will
-                she—becoming smarter, more integrated, and more essential.
+                In the LootVerse, NOVA is your strategist, your signal, your
+                edge. She embodies the protocol itself—guiding you through
+                missions, loot drops, and optimization cues. As LOOTBOX evolves,
+                so will she—becoming smarter, more integrated, and more
+                essential.
               </p>
             </div>
 
             <div className="text-center">
               <div className="bg-gradient-to-br from-[#00A3FF]/20 to-red-500/10 p-8 rounded-2xl border border-[#00A3FF]/30">
-                <img src="/ai-hologram-guide.png" alt="NOVA in the LootVerse" className="mx-auto rounded-lg" />
+                <img
+                  src="/ai-hologram-guide.png"
+                  alt="NOVA in the LootVerse"
+                  className="mx-auto rounded-lg"
+                />
               </div>
             </div>
           </div>
@@ -197,32 +226,48 @@ export default function ChatPage() {
       <section className="bg-[#2C2C2C] py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-6xl font-bold mb-6">Exclusive to Founders.</h2>
-            <p className="text-xl text-gray-300">Unlock messages, missions, and hacks direct from NOVA.</p>
+            <h2 className="text-4xl md:text-6xl font-bold mb-6">
+              Exclusive to Founders.
+            </h2>
+            <p className="text-xl text-gray-300">
+              Unlock messages, missions, and hacks direct from NOVA.
+            </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="bg-[#1B1B1B] border-[#00A3FF]/30 hover:shadow-lg hover:shadow-[#00A3FF]/20 transition-all duration-300">
               <CardContent className="p-8 text-center">
                 <MessageCircle className="w-16 h-16 text-[#00A3FF] mx-auto mb-6" />
-                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">AI-Powered Tips</h3>
-                <p className="text-gray-300 leading-relaxed">Tailored performance advice.</p>
+                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">
+                  AI-Powered Tips
+                </h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Tailored performance advice.
+                </p>
               </CardContent>
             </Card>
 
             <Card className="bg-[#1B1B1B] border-[#00A3FF]/30 hover:shadow-lg hover:shadow-[#00A3FF]/20 transition-all duration-300">
               <CardContent className="p-8 text-center">
                 <Star className="w-16 h-16 text-[#00A3FF] mx-auto mb-6" />
-                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">Lore Drops</h3>
-                <p className="text-gray-300 leading-relaxed">Hidden chapters of the LootVerse.</p>
+                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">
+                  Lore Drops
+                </h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Hidden chapters of the LootVerse.
+                </p>
               </CardContent>
             </Card>
 
             <Card className="bg-[#1B1B1B] border-[#00A3FF]/30 hover:shadow-lg hover:shadow-[#00A3FF]/20 transition-all duration-300">
               <CardContent className="p-8 text-center">
                 <Zap className="w-16 h-16 text-[#00A3FF] mx-auto mb-6" />
-                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">XP Boosts</h3>
-                <p className="text-gray-300 leading-relaxed">Gamified surprises only founders see.</p>
+                <h3 className="text-2xl font-bold mb-4 text-[#00A3FF]">
+                  XP Boosts
+                </h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Gamified surprises only founders see.
+                </p>
               </CardContent>
             </Card>
           </div>
@@ -236,10 +281,13 @@ export default function ChatPage() {
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            Ready to talk to your <span className="text-[#00A3FF]">AI co-pilot?</span>
+            Ready to talk to your{" "}
+            <span className="text-[#00A3FF]">AI co-pilot?</span>
           </h2>
 
-          <p className="text-xl text-gray-300 mb-12">NOVA's online 24/7 to optimize your protocol and your grind.</p>
+          <p className="text-xl text-gray-300 mb-12">
+            NOVA's online 24/7 to optimize your protocol and your grind.
+          </p>
 
           <Button
             size="lg"
@@ -256,23 +304,34 @@ export default function ChatPage() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <h3 className="text-2xl font-bold text-[#00A3FF] mb-4">NOVA</h3>
-              <p className="text-gray-400 text-sm">Your AI co-pilot for peak performance.</p>
+              <p className="text-gray-400 text-sm">
+                Your AI co-pilot for peak performance.
+              </p>
             </div>
             <div>
               <h4 className="font-semibold mb-4">AI Features</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
-                  <a href="#" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="#"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Protocol Timing
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="#"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Mix Optimization
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="#"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Performance Tips
                   </a>
                 </li>
@@ -282,17 +341,26 @@ export default function ChatPage() {
               <h4 className="font-semibold mb-4">LootVerse</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
-                  <a href="#" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="#"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Lore
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="#"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Missions
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="#"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Community
                   </a>
                 </li>
@@ -302,12 +370,18 @@ export default function ChatPage() {
               <h4 className="font-semibold mb-4">Support</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
-                  <a href="/product" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="/product"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Join Protocol
                   </a>
                 </li>
                 <li>
-                  <a href="/" className="hover:text-[#00A3FF] transition-colors">
+                  <a
+                    href="/"
+                    className="hover:text-[#00A3FF] transition-colors"
+                  >
                     Home
                   </a>
                 </li>
@@ -318,7 +392,9 @@ export default function ChatPage() {
           {/* XP Bar - Electric Blue for NOVA */}
           <div className="border-t border-gray-800 pt-8">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-sm text-gray-400">NOVA Protocol Loading...</span>
+              <span className="text-sm text-gray-400">
+                NOVA Protocol Loading...
+              </span>
               <span className="text-sm text-[#00A3FF]">100% Complete</span>
             </div>
             <div className="w-full bg-gray-800 rounded-full h-2">
@@ -328,5 +404,5 @@ export default function ChatPage() {
         </div>
       </footer>
     </div>
-  )
+  );
 }

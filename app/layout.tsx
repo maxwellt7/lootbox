@@ -1,8 +1,9 @@
 import type React from "react";
 import type { Metadata } from "next";
 import { Orbitron, Inter } from "next/font/google";
-import "./globals.css";
 import { ApolloClientProvider } from "@/components/providers/apollo-provider";
+import Navigation from "@/components/navigation";
+import "./globals.css";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -34,7 +35,10 @@ export default function RootLayout({
       className={`${orbitron.variable} ${inter.variable} antialiased`}
     >
       <body>
-        <ApolloClientProvider>{children}</ApolloClientProvider>
+        <ApolloClientProvider>
+          <Navigation />
+          {children}
+        </ApolloClientProvider>
       </body>
     </html>
   );
