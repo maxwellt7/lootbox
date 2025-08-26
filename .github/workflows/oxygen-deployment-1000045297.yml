@@ -19,23 +19,28 @@ jobs:
           node-version: "lts/*"
           check-latest: true
 
-      - name: Cache node modules
-        id: cache-npm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: latest
+
+      - name: Cache pnpm modules
+        id: cache-pnpm
         uses: actions/cache@v4
         env:
-          cache-name: cache-node-modules
+          cache-name: cache-pnpm-modules
         with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-build-${{ env.cache-name }}-
             ${{ runner.os }}-build-
             ${{ runner.os }}-
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install
 
       - name: Build and Publish to Oxygen
-        run: npx shopify hydrogen deploy
+        run: pnpm dlx shopify hydrogen deploy
         env:
           SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000045297 }}
