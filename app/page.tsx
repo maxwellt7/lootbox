@@ -2,13 +2,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, Zap, Target, Droplets, Shield, Activity } from "lucide-react";
-import Navigation from "@/components/navigation";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A0A0A] to-[#1B1B1B] text-white overflow-x-hidden">
-      <Navigation />
-
       {/* Hero Section */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-3 sm:px-4 py-16 sm:py-20 pt-28 sm:pt-32">
         {/* Background Pattern */}
