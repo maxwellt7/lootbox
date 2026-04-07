@@ -31,18 +31,24 @@ export function useShopifyCart() {
   const [updateDiscountCodes] = useMutation(CART_DISCOUNT_CODES_UPDATE);
 
   // Query
-  const [fetchCart, { loading: cartLoading }] = useLazyQuery(GET_CART, {
-    onCompleted: (data) => {
-      setCart(data.cart);
-      console.log(data.cart);
+  const [fetchCart, { loading: cartLoading, data: cartData, error: cartError }] =
+    useLazyQuery(GET_CART);
+
+  // React to cart query results
+  useEffect(() => {
+    if (cartData?.cart) {
+      setCart(cartData.cart);
       setLoading(false);
-    },
-    onError: (err) => {
-      console.error("Error fetching cart:", err);
+    }
+  }, [cartData]);
+
+  useEffect(() => {
+    if (cartError) {
+      console.error("Error fetching cart:", cartError);
       setError("Failed to fetch cart");
       setLoading(false);
-    },
-  });
+    }
+  }, [cartError]);
 
   // Fetch cart if we have a cartId
   useEffect(() => {
